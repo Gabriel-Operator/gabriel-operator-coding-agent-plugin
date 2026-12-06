@@ -8201,7 +8201,7 @@ var studioPlaybookSkillSchema = external_exports.object({
   files: skillFiles
 }).strict();
 var graphFiles = external_exports.record(
-  external_exports.string().refine((path) => path === "playbook.json" || /^(SKILL\.md|references\/[A-Za-z0-9_-]+\.md|(?:assets|fixtures)\/[A-Za-z0-9_.-]+\.json)$/.test(path) || isBundledSkillFile(path)),
+  external_exports.string().refine((path) => path === "playbook.json" || /^(SKILL\.md|references\/[A-Za-z0-9_-]+\.md|(?:assets|fixtures|evals\/fixtures)\/[A-Za-z0-9_.-]+\.json)$/.test(path) || isBundledSkillFile(path)),
   external_exports.string().max(MAX_SKILL_CONTENT_CHARACTERS)
 );
 var studioAssetSchema = external_exports.object({

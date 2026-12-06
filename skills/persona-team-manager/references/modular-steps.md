@@ -56,6 +56,8 @@ my-skill/
     └── fixtures/
 ```
 
+Recorded examples (fixtures) belong in `evals/fixtures/`: at the skill root, in a step's own `evals/`, and in a graph package, where `assets/capability.json` lists `evals/fixtures/<name>.json`. A package that still keeps them in a top-level `fixtures/` folder loads as before; `scripts/move-skill-fixtures-into-evals.mjs <skill folder> --apply` moves one.
+
 Every step owns the Markdown, schemas, hooks and eval-suite files shown above. Script files are optional when there is no code. Do not add a discoverable SKILL.md per step. Link relevant WORK.md files and shared policies from the skill entry. `agent/agent-workflow.json` is `{ "schemaVersion": 1, "entry": "playbook.json" }`; it is not another workflow copy.
 
 With a runtime, `playbook.json` is the portable v2 envelope `{schemaVersion:2, definition, skill:"."}`; without one it is the plain definition with module references. Either way the root composes each module:
