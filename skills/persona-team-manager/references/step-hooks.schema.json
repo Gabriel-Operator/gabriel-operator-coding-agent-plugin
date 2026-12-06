@@ -1,0 +1,52 @@
+{
+  "$ref": "#/definitions/step-hooks",
+  "definitions": {
+    "step-hooks": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "beforeWork": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scriptId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+              },
+              "inputMappings": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "default": {}
+              }
+            },
+            "required": [
+              "scriptId"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 10,
+          "default": []
+        },
+        "afterWork": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/step-hooks/properties/beforeWork/items"
+          },
+          "maxItems": 10,
+          "default": []
+        }
+      },
+      "required": [
+        "schemaVersion"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

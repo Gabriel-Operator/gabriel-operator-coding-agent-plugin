@@ -1,0 +1,58 @@
+{
+  "$ref": "#/definitions/step-evals",
+  "definitions": {
+    "step-evals": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "scope": {
+          "type": "string",
+          "const": "step"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+              },
+              "input": {
+                "type": "string",
+                "pattern": "^evals\\/fixtures\\/[A-Za-z0-9][A-Za-z0-9_.-]*\\.json$"
+              },
+              "output": {
+                "$ref": "#/definitions/step-evals/properties/cases/items/properties/input"
+              },
+              "expected": {
+                "type": "string",
+                "enum": [
+                  "pass",
+                  "block"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "input",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 50
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "scope",
+        "cases"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

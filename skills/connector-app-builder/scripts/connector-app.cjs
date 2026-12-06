@@ -8,7 +8,7 @@ function pack(directory) {
     if (entry.isSymbolicLink()) throw new Error('Package symlinks are not allowed.');
     if (entry.isDirectory()) { if (!['node_modules', 'src', '.git'].includes(entry.name)) walk(relative); }
     else if (relative.startsWith('fixtures/') && relative.endsWith('.json')) fixtures[path.basename(relative, '.json')] = JSON.parse(fs.readFileSync(path.join(directory, relative), 'utf8'));
-    else if (/\.(html|js|css|svg|txt)$/.test(relative)) files[relative] = fs.readFileSync(path.join(directory, relative), 'utf8');
+    else if (/\.(html|js|css|json|svg|txt)$/.test(relative) && !['app-config.json', 'connector-package.json', 'package.json', 'package-lock.json'].includes(relative)) files[relative] = fs.readFileSync(path.join(directory, relative), 'utf8');
   } }
   walk(''); const pkg = { manifest, files, fixtures }; validate(pkg); return pkg;
 }
@@ -16,6 +16,11 @@ function validate(pkg) {
   const Ajv = require('ajv'), schema = require('../references/connector-package.schema.json');
   const ajv = new Ajv({ strict: false, allErrors: true, validateFormats: false }), check = ajv.compile(schema);
   if (!check(pkg)) throw new Error(ajv.errorsText(check.errors));
+  if (pkg.files['email-templates.json']) {
+    const slots = JSON.parse(pkg.files['email-templates.json']);
+    const validateSlots = ajv.compile(require('../references/email-template-slots.schema.json'));
+    if (!validateSlots(slots) || new Set(slots.templates.map(item => item.key)).size !== slots.templates.length) throw new Error('Use valid, unique email template slots.');
+  }
   if (Buffer.byteLength(JSON.stringify(pkg)) > 4 * 1024 * 1024 || Object.keys(pkg.files).length > 100) throw new Error('Package exceeds 4 MB / 100 files.');
   for (const file of Object.keys(pkg.files)) if (!/^[a-zA-Z0-9_.\/-]+$/.test(file) || file.startsWith('/') || file.split('/').some(part => part === '..' || !part) || !/\.(html|js|css|json|svg|txt)$/.test(file)) throw new Error('Unsafe package path: ' + file);
   if (pkg.manifest.ui.kind === 'bundle' && !pkg.files[pkg.manifest.ui.entrypoint]) throw new Error('Missing bundled UI entrypoint.');
@@ -28,6 +33,15 @@ function validate(pkg) {
   const playbooks = pkg.manifest.playbooks || [];
   if (new Set(playbooks.map(book => book.key)).size !== playbooks.length) throw new Error('Playbook keys must be unique.');
   for (const book of playbooks) if (new Set(book.inputFields || []).size !== (book.inputFields || []).length) throw new Error('Each playbook input field must be unique.');
+  const goals = pkg.manifest.goals || [];
+  if (new Set(goals.map(goal => goal.key)).size !== goals.length) throw new Error('Goal keys must be unique.');
+  for (const goal of goals) {
+    if (!goal.inputFields.includes(goal.goalInput) || new Set(goal.inputFields).size !== goal.inputFields.length) throw new Error('Use unique declared inputs for every goal.');
+    if (goal.target.kind !== 'ordered') continue;
+    const stages = goal.target.stages;
+    if (new Set(stages.map(stage => stage.id)).size !== stages.length) throw new Error('Stage IDs must be unique within a goal.');
+    for (const stage of stages) if (!Object.keys(stage.outputs).length || !playbooks.some(book => book.key === stage.playbookKey && Object.keys(stage.inputs).every(field => book.inputFields?.includes(field)))) throw new Error('Map declared playbook inputs and outputs for every goal stage.');
+  }
   for (const requirement of dependencies) if (requirement.endpoint) { const url = new URL(requirement.endpoint); if (url.protocol !== 'https:' || url.username || url.password || url.hash || url.search) throw new Error('Use a remote HTTPS connector endpoint without credentials.'); }
   const endpoint = pkg.manifest.source.endpoint && new URL(pkg.manifest.source.endpoint);
   if (endpoint && (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password || endpoint.hash || endpoint.search)) throw new Error('Use a remote HTTPS endpoint without credentials.');

@@ -1,0 +1,163 @@
+{
+  "$ref": "#/definitions/step",
+  "definitions": {
+    "step": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "definition": {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "processing": {
+          "type": "object",
+          "properties": {
+            "scripts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                  },
+                  "skill": {
+                    "$ref": "#/definitions/step/properties/processing/properties/scripts/items/properties/id"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "stepModule": {
+                    "$ref": "#/definitions/step/properties/processing/properties/scripts/items/properties/id"
+                  },
+                  "interpreter": {
+                    "type": "string",
+                    "enum": [
+                      "node",
+                      "python"
+                    ]
+                  },
+                  "event": {
+                    "type": "string",
+                    "enum": [
+                      "BeforeTask",
+                      "AfterTask",
+                      "tool",
+                      "step"
+                    ]
+                  },
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "object"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "output": {
+                    "$ref": "#/definitions/step/properties/processing/properties/scripts/items/properties/input"
+                  },
+                  "timeoutSeconds": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 120,
+                    "default": 30
+                  },
+                  "artifacts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "$ref": "#/definitions/step/properties/processing/properties/scripts/items/properties/path"
+                        },
+                        "field": {
+                          "$ref": "#/definitions/step/properties/processing/properties/scripts/items/properties/id"
+                        },
+                        "mimeType": {
+                          "type": "string",
+                          "enum": [
+                            "application/pdf",
+                            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                            "image/png",
+                            "video/mp4"
+                          ]
+                        },
+                        "maxBytes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16777216
+                        },
+                        "optional": {
+                          "type": "boolean",
+                          "default": false
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "field",
+                        "mimeType",
+                        "maxBytes"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 8
+                  }
+                },
+                "required": [
+                  "id",
+                  "path",
+                  "interpreter",
+                  "event",
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 10,
+              "default": []
+            },
+            "work": {
+              "type": "object",
+              "properties": {
+                "scriptId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+                },
+                "inputMappings": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "default": {}
+                }
+              },
+              "required": [
+                "scriptId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "definition",
+        "processing"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

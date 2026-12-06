@@ -22,6 +22,9 @@ contracts determine what can actually be configured or executed.
 | Persona Data Feeds | Versioned source operations returning schema-validated JSON | `persona-data-feeds` |
 | Persona Signals | Explainable conditions over authorized records that prepare declared actions | `persona-signals` |
 | Playbooks | Reviewed sequences, pinned acquisition, mapping and existing execution authority | `persona-playbooks` |
+| Modular native steps | Root composition and step-owned input, work, hooks, output and eval contracts | `persona-team-manager` / `modular-steps` |
+
+Each playbook's skill folder follows its kind. A structured Studio playbook keeps every step in `agent/<id>/` (one `agent/` folder, beside `agent-info.json` and `agent-workflow.json`) (required when a person approves a step). A goal playbook has no steps: its coordinator plans. A slash command keeps its own executor, and its folder's Approvals section names the command's decision checkpoints. Reusable skills that are not playbooks (guidance, tools, review methods) go in the Skills library and are attached to a coordinator, playbook or step.
 | ROI calculator and monitoring | Planning assumptions plus accepted outcome evidence and comparable cost | `persona-roi` |
 
 Use the topics relevant to the requested domain. A missing configured feed or

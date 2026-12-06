@@ -1,5 +1,7 @@
 # Portable team contract
 
+For structured native packages, follow [modular steps](modular-steps.md). Keep root composition and owned step files together; the shared loader compiles them to native stepExecution. The bundled step, hook and eval schemas describe the authored files. Whole-task/provider hooks and root behavioral evals have separate scopes.
+
 `assets/studio-teams.json` has schemaVersion 1, optional saved ISO country `market`, teams and workspace playbooks. Git stores definitions. Runtime jobs, evidence, account bindings, approvals, enrollment and secrets remain in their scoped services.
 
 Teams preserve IDs, names, goals, budgets, bot responsibilities, canvas positions and connections. Bot references carry registered template IDs and exact fingerprints. New bots are paused and gain no connections during activation. Existing runtime content is preserved. Use expected workspace revision and Git head for every commit. Full workspace authoring requires workspace-owner authority. Team Quick Start additionally supports the confined member-writing session described below; neither grants persona-template author authority.
@@ -15,7 +17,7 @@ Agent REST transport: `POST /api/v1/app/studio/<operation>` with the existing pe
 - `export_definitions`: current asset, revision and head.
 - `commit_definitions`: full asset, expectedRevision, expectedHead, validateOnly.
 - `migrate_definitions`: explicit migration of existing team identities.
-- `register_playbook`: playbook, expectedVersion, expectedRevision, expectedHead, validateOnly.
+- `register_playbook`: playbook, optional owned skill and pinned bindings, expectedVersion, expectedRevision, expectedHead, validateOnly.
 - `start_playbook`: teamId, playbookKey, input, maxModelCalls, maxCredits, sharedFields, idempotencyKey.
 - `get_playbook_run`: teamId, runId, optional kind (`program` by default, or `graph`). Private to the initiating member. A completed run with declared results includes `output.fields`.
 - `app_studio_read_execution`: teamId and executionId. The Work view returns accepted playbook `outputs` alongside the execution and events.

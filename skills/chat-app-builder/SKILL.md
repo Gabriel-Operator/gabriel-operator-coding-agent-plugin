@@ -23,7 +23,7 @@ and `persona-roi` through `gabriel_get_skill_instructions`; load the topics
 relevant to the requested work.
 
 
-For authenticated persona workspace creation, switching, sharing, or agent setup, load the gateway skill topic `persona-workspaces` (canonical [`Persona Workspaces`](../persona-workspaces/SKILL.md)). Keep `personaWorkspaceId` separate from business/harness IDs. Each explicitly created owned workspace gets author-owned definition branches and private runtime bindings. Invitees join the existing workspace; joining creates no copy or branch, and it becomes their default only when none existed. Owner-only definition/member management, private Coach/profile/memory, owner-funded execution and workspace-scoped ROI are required. Keep the standard dashboard/sidebar composition. Workspace setup is mandatory and appears alone first; personal profile questions follow as a separate skippable step. Disable onboarding in author playground/editor/chat-only embeds and consume the confirmed save immediately, discarding older reads. Follow the `persona-workspaces` startup/provisioning contract: opening a page never provisions runner Git or opens its setup modal; saved metadata and failed/provisioning/ready states are separate, with owner Retry and automatic recovery after ready. Confirm author write access to the complete bound repository graph.
+For authenticated persona workspace creation, switching, sharing, or agent setup, load the gateway skill topic `persona-workspaces` (canonical [`Persona Workspaces`](../persona-workspaces/SKILL.md)). Keep `personaWorkspaceId` separate from business/harness IDs. Each explicitly created owned workspace gets author-owned definition branches and private runtime bindings. Invitees join the existing workspace. First acceptance saves it as their selection. For separate member-entry and Playbook Studio settings, follow [Choose which workspaces members can use](../persona-workspaces/SKILL.md#choose-which-workspaces-members-can-use). Owner-only definition/member management, private Coach/profile/memory, owner-funded execution and workspace-scoped ROI are required. Keep the standard dashboard/sidebar composition. Workspace setup is mandatory and appears alone first; personal profile questions follow as a separate skippable step. Disable onboarding in author playground/editor/chat-only embeds and consume the confirmed save immediately, discarding older reads. Follow the `persona-workspaces` startup/provisioning contract: opening a page never provisions runner Git or opens its setup modal; saved metadata and failed/provisioning/ready states are separate, with owner Retry and automatic recovery after ready. Confirm author write access to the complete bound repository graph.
 
 For workspace changes, follow the [workspace validation and frontend packaging contract](../persona-workspaces/SKILL.md#validation): run the disposable Lane browser/API test in the platform checkout, verify both Docker frontend input lists for imported shared contracts, and distinguish local fixture coverage from real invitation delivery, account registration and model generation.
 
@@ -64,6 +64,46 @@ Before sending a complete `chatApp` through the twin-config save operation, vali
 The public landing and signed-in app share semantic brand tokens, not the same foreground color on every surface. Keep brand palette and typography in `landingPage.design`, with allowed light/dark brand seeds from the landing-page contract; use `chatApp.presentation.sidebar: "brand"` or `"surface"` for sidebar treatment. The shared renderer supplies a readable default when no brand is authored. Do not add CSS, raw color props or a copied landing stylesheet to Chat App JSON, and do not fix an invisible sidebar by hiding it.
 
 Before handoff, inspect the rendered signed-in workspace in both light and dark mode at desktop and mobile widths. Check sidebar labels/icons/logo, utility and profile controls, active/hover/focus states, body/card text, table rows/headers, inputs and primary actions. Normal text must have at least 4.5:1 contrast against its actual surface; essential icons, control boundaries and focus indicators need 3:1. Keep visible selected states and clear surface/border hierarchy without inventing business metrics or filling empty states with fake records. A missing theme, white-on-white controls or schema error banner means the app is not ready to publish; report a shared renderer defect separately from authored theme changes.
+
+## Persona documentation
+
+The signed-in sidebar includes **Documentation**. To customize its guide, set
+`chatApp.documentation` in `assets/chat-app.json` and rebuild the Chat App
+projection and workspace fingerprint. If the persona's bundled
+`scripts/chat-app-model.cjs` predates this field, refresh it from the
+maintained Chat App Builder scripts before rebuilding. Omit the field to use
+the shared guide.
+
+```json
+{
+  "includeDefaultSections": true,
+  "locales": {
+    "en": {
+      "title": "Your persona guide",
+      "description": "Learn to use the workspace and run its main playbook.",
+      "sections": [
+        { "id": "first-run", "title": "Run your first playbook", "markdown": "Open **Playbooks** and choose your workflow." }
+      ]
+    }
+  }
+}
+```
+
+Use lowercase language tags and provide `en` for fallback. Keep section IDs
+stable across languages. Each ID is unique in its guide and supports Markdown
+links such as `[Run your first playbook](#first-run)`. A section with the same
+ID as a shared section replaces it. Set `includeDefaultSections` to `false`
+to supply the whole guide. Use prose, headings, lists and links. The viewer
+skips raw HTML, images and form elements. Write for members and keep private
+records, credentials and workspace-specific access details out of the guide.
+Guide members from joining the workspace through using their first accepted
+artifact. Name the skills and playbooks available to the persona. Give an example
+team with responsibilities, explain where to preview and install a package when
+needed, and show how to run the work, review its output, and measure actual ROI
+against a baseline. Provide reviewed translations for the persona's primary
+languages. For other selected app languages, the viewer requests a cached
+translation of the published guide. The Copy menu exports the full guide as
+Markdown or wraps it in a prompt for a coding agent.
 
 ## Version 2 contract
 

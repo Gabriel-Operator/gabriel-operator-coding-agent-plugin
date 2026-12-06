@@ -459,6 +459,152 @@
                 "additionalProperties": false
               },
               "maxItems": 20
+            },
+            "goals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/source/properties/toolkit"
+                  },
+                  "label": {
+                    "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/playbooks/items/properties/label"
+                  },
+                  "inputFields": {
+                    "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/playbooks/items/properties/inputFields"
+                  },
+                  "maxCredits": {
+                    "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/playbooks/items/properties/maxCredits"
+                  },
+                  "maxModelCalls": {
+                    "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/playbooks/items/properties/maxModelCalls"
+                  },
+                  "goalInput": {
+                    "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/source/properties/toolkit"
+                  },
+                  "criteria": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "outputs": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/entities/items/properties/read/properties/resultPath"
+                    },
+                    "propertyNames": {
+                      "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$"
+                    }
+                  },
+                  "target": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "team"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "ordered"
+                          },
+                          "stages": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/source/properties/toolkit"
+                                },
+                                "playbookKey": {
+                                  "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/source/properties/toolkit"
+                                },
+                                "inputs": {
+                                  "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/goals/items/properties/outputs"
+                                },
+                                "outputs": {
+                                  "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/goals/items/properties/outputs"
+                                },
+                                "hostedModelId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 600
+                                },
+                                "modelSource": {
+                                  "type": "string",
+                                  "const": "persona"
+                                },
+                                "requiresApproval": {
+                                  "type": "boolean"
+                                },
+                                "each": {
+                                  "type": "object",
+                                  "properties": {
+                                    "path": {
+                                      "$ref": "#/definitions/ConnectorPackage/properties/manifest/properties/entities/items/properties/read/properties/resultPath"
+                                    },
+                                    "maxItems": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 16
+                                    },
+                                    "skip": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 15
+                                    }
+                                  },
+                                  "required": [
+                                    "path",
+                                    "maxItems"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "playbookKey",
+                                "inputs",
+                                "outputs"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 1,
+                            "maxItems": 12
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "stages"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "maxCredits",
+                  "maxModelCalls",
+                  "goalInput",
+                  "criteria",
+                  "target"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 12
             }
           },
           "required": [

@@ -11,6 +11,8 @@ metadata:
 
 # Portable Persona Runtime
 
+For modular native step packages, load the `persona-team-manager` guide (`modular-steps` topic) before export. Retain all referenced step files and analyze the target host’s adapter support. Agent Skills or MCP compatibility alone does not establish support for this Gabriel execution profile; report unsupported boundaries rather than ignoring them.
+
 ## Embedded runtime distinction
 
 Read [the embedded runtime contract](references/offline-runtime-v1.md). The desktop/mobile embedded runtime uses encrypted SQLite and active-device execution. This skill continues to package the signed Docker appliance. State which environment is being targeted and never treat the appliance's MongoDB/Redis services as the phone or desktop embedded database.
@@ -182,3 +184,7 @@ curl -sS -H "$AUTH" "$BASE/api/gateway/pages/$PAGE/portable-runtime/compatibilit
 curl -sS -X POST -H "$AUTH" -H 'Content-Type: application/json' \
   "$BASE/api/gateway/pages/$PAGE/portable-runtime/bundles"
 ```
+
+## Reusable skills and runnable playbooks
+
+Follow [the shared Skills library contract](../persona-team-manager/references/skills-library.md). Import packages into the library, then attach exact revisions to a coordinator, playbook or step. Create a runnable playbook explicitly. Purpose tags overlap; classification does not grant capabilities or approvals. New structured native playbooks use complete modular Steps; existing execution profiles retain their own contracts. Use the same authenticated preview/commit operations across Studio, Coach, API and MCP.

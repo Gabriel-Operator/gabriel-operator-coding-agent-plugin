@@ -26,7 +26,9 @@
                 "enum": [
                   "playbook",
                   "team",
-                  "persona"
+                  "persona",
+                  "persona-teams",
+                  "app"
                 ]
               },
               "pin": {
@@ -118,6 +120,75 @@
                 },
                 "maxItems": 640
               },
+              "starter": {
+                "type": "object",
+                "properties": {
+                  "templateId": {
+                    "$ref": "#/definitions/StudioTeams/properties/packageInstallations/items/properties/teamIds/items"
+                  },
+                  "sourceRevision": {
+                    "type": "string",
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "templateId",
+                  "sourceRevision"
+                ],
+                "additionalProperties": false
+              },
+              "bundle": {
+                "type": "object",
+                "properties": {
+                  "pin": {
+                    "$ref": "#/definitions/StudioTeams/properties/packageInstallations/items/properties/pin"
+                  },
+                  "alias": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[a-z0-9][a-z0-9-]*$"
+                  }
+                },
+                "required": [
+                  "pin",
+                  "alias"
+                ],
+                "additionalProperties": false
+              },
+              "fork": {
+                "type": "object",
+                "properties": {
+                  "ownerUserId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "upstream": {
+                    "$ref": "#/definitions/StudioTeams/properties/packageInstallations/items/properties/pin"
+                  },
+                  "playbookCopies": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/definitions/StudioTeams/properties/packageInstallations/items/properties/teamIds/items"
+                    },
+                    "propertyNames": {
+                      "maxLength": 160,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                    }
+                  }
+                },
+                "required": [
+                  "ownerUserId",
+                  "createdAt",
+                  "upstream"
+                ],
+                "additionalProperties": false
+              },
               "createdAt": {
                 "type": "string",
                 "format": "date-time"
@@ -151,11 +222,20 @@
               "archived": {
                 "type": "boolean"
               },
-              "id": {
+              "icon": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32,
+                "pattern": "^(?:(?:[\\p{Extended_Pictographic}\\p{Emoji_Presentation}]\\uFE0F?|(?!\\d|[#*])\\p{Emoji}\\uFE0F)\\p{Emoji_Modifier}?(?:\\u200D(?:[\\p{Extended_Pictographic}\\p{Emoji_Presentation}]\\uFE0F?|(?!\\d|[#*])\\p{Emoji}\\uFE0F)\\p{Emoji_Modifier}?)*|\\p{Regional_Indicator}{2}|\\u{1F3F4}[\\u{E0061}-\\u{E007A}\\u{E0030}-\\u{E0039}]{2,14}\\u{E007F}|[0-9#*]\\uFE0F?\\u20E3)$"
+              },
+              "organizationUnitId": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 160,
                 "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+              },
+              "id": {
+                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
               },
               "name": {
                 "type": "string",
@@ -192,7 +272,7 @@
               "apps": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                 },
                 "maxItems": 50,
                 "default": []
@@ -203,10 +283,10 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "playbookKey": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "intervalMinutes": {
                       "type": "integer",
@@ -225,7 +305,7 @@
                     "sharedFields": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                       },
                       "maxItems": 100,
                       "default": []
@@ -234,22 +314,22 @@
                       "type": "object",
                       "properties": {
                         "researcher": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                         },
                         "caller": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                         },
                         "scribe": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                         },
                         "analyst": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                         },
                         "steward": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                         },
                         "publisher": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                         },
                         "prepareMinutes": {
                           "type": "number",
@@ -272,7 +352,7 @@
                             "type": "object",
                             "properties": {
                               "id": {
-                                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                               },
                               "field": {
                                 "type": "string",
@@ -286,7 +366,7 @@
                                 ]
                               },
                               "targetPlaybookKey": {
-                                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                               }
                             },
                             "required": [
@@ -350,7 +430,7 @@
               "hiddenPageIds": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                 },
                 "maxItems": 256
               },
@@ -374,11 +454,15 @@
                         "custom-acp"
                       ]
                     },
+                    "desktopRunnerModel": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+\\[\\]-]{0,119}$"
+                    },
                     "id": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "playbookId": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "sourceFingerprint": {
                       "type": "string",
@@ -431,16 +515,16 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "sourceBotId": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "targetBotId": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "pageId": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "kind": {
                       "type": "string",
@@ -465,6 +549,28 @@
                   "additionalProperties": false
                 },
                 "maxItems": 200
+              },
+              "skill": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "maxLength": 71,
+                    "pattern": "^skills\\/[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  },
+                  "files": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 1398123
+                    }
+                  }
+                },
+                "required": [
+                  "path",
+                  "files"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -487,8 +593,103 @@
               {
                 "type": "object",
                 "properties": {
+                  "runEvaluation": {
+                    "type": "object",
+                    "properties": {
+                      "checks": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "required": {
+                                  "type": "boolean",
+                                  "default": true
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "output_contains"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runEvaluation/properties/checks/items/anyOf/0/properties/id"
+                                },
+                                "required": {
+                                  "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runEvaluation/properties/checks/items/anyOf/0/properties/required"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "output_present"
+                                },
+                                "field": {
+                                  "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runEvaluation/properties/checks/items/anyOf/0/properties/value"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "field"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runEvaluation/properties/checks/items/anyOf/0/properties/id"
+                                },
+                                "required": {
+                                  "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runEvaluation/properties/checks/items/anyOf/0/properties/required"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "artifact_exists"
+                                },
+                                "kind": {
+                                  "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runEvaluation/properties/checks/items/anyOf/0/properties/value"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "kind"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 24
+                      }
+                    },
+                    "required": [
+                      "checks"
+                    ],
+                    "additionalProperties": false
+                  },
                   "teamId": {
-                    "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                    "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                   },
                   "schemaVersion": {
                     "type": "number",
@@ -603,9 +804,15 @@
                                       "pattern": "^[0-9a-f]{40}$"
                                     },
                                     "path": {
-                                      "type": "string",
-                                      "maxLength": 200,
-                                      "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*(?:\\/[a-zA-Z0-9_][a-zA-Z0-9_.-]*)*$"
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "const": ""
+                                        },
+                                        {
+                                          "type": "string"
+                                        }
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -628,7 +835,7 @@
                                       "$ref": "#/definitions/StudioTeams/properties/packageInstallations/items/properties/pin"
                                     },
                                     "path": {
-                                      "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runtime/properties/skills/items/properties/source/anyOf/0/properties/path"
+                                      "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runtime/properties/skills/items/properties/source/anyOf/0/properties/path/anyOf/1"
                                     }
                                   },
                                   "required": [
@@ -666,7 +873,10 @@
                               "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runtime/properties/agent/properties/models/additionalProperties"
                             },
                             "path": {
-                              "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runtime/properties/skills/items/properties/source/anyOf/0/properties/path"
+                              "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runtime/properties/skills/items/properties/source/anyOf/0/properties/path/anyOf/1"
+                            },
+                            "stepModule": {
+                              "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runtime/properties/agent/properties/models/additionalProperties"
                             },
                             "interpreter": {
                               "type": "string",
@@ -680,7 +890,8 @@
                               "enum": [
                                 "BeforeTask",
                                 "AfterTask",
-                                "tool"
+                                "tool",
+                                "step"
                               ]
                             },
                             "input": {
@@ -694,6 +905,47 @@
                               "minimum": 1,
                               "maximum": 120,
                               "default": 30
+                            },
+                            "artifacts": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runtime/properties/skills/items/properties/source/anyOf/0/properties/path/anyOf/1"
+                                  },
+                                  "field": {
+                                    "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runtime/properties/agent/properties/models/additionalProperties"
+                                  },
+                                  "mimeType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "application/pdf",
+                                      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                      "image/png",
+                                      "video/mp4"
+                                    ]
+                                  },
+                                  "maxBytes": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 16777216
+                                  },
+                                  "optional": {
+                                    "type": "boolean",
+                                    "default": false
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "field",
+                                  "mimeType",
+                                  "maxBytes"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "maxItems": 8
                             }
                           },
                           "required": [
@@ -706,8 +958,34 @@
                           ],
                           "additionalProperties": false
                         },
-                        "maxItems": 20,
+                        "maxItems": 128,
                         "default": []
+                      },
+                      "environment": {
+                        "type": "object",
+                        "properties": {
+                          "pythonModules": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,79}$"
+                            },
+                            "maxItems": 30
+                          },
+                          "commands": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 80,
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+                            },
+                            "maxItems": 30
+                          }
+                        },
+                        "required": [
+                          "commands"
+                        ],
+                        "additionalProperties": false
                       },
                       "tools": {
                         "type": "array",
@@ -964,7 +1242,7 @@
                     "additionalProperties": false
                   },
                   "key": {
-                    "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                    "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                   },
                   "name": {
                     "type": "string",
@@ -975,13 +1253,21 @@
                     "type": "integer",
                     "exclusiveMinimum": 0
                   },
+                  "skillMode": {
+                    "type": "string",
+                    "enum": [
+                      "unconfigured",
+                      "guidance",
+                      "declared"
+                    ]
+                  },
                   "inputs": {
                     "type": "array",
                     "items": {
                       "type": "object",
                       "properties": {
                         "key": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                         },
                         "label": {
                           "type": "string",
@@ -1040,10 +1326,10 @@
                         ]
                       },
                       "queryInput": {
-                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                       },
                       "collection": {
-                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                       },
                       "requiresOriginal": {
                         "type": "boolean"
@@ -1061,7 +1347,7 @@
                       "type": "object",
                       "properties": {
                         "id": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                         },
                         "label": {
                           "type": "string",
@@ -1078,7 +1364,7 @@
                         "providers": {
                           "type": "array",
                           "items": {
-                            "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                            "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                           },
                           "minItems": 1,
                           "maxItems": 100
@@ -1086,7 +1372,7 @@
                         "operations": {
                           "type": "array",
                           "items": {
-                            "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                            "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                           },
                           "minItems": 1,
                           "maxItems": 50
@@ -1096,7 +1382,28 @@
                           "default": false
                         },
                         "appId": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
+                        },
+                        "connectorDefinition": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
+                            },
+                            "revision": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0
+                            },
+                            "manifestDigest": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "revision"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1114,7 +1421,7 @@
                   "outputFields": {
                     "type": "array",
                     "items": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "maxItems": 100,
                     "default": []
@@ -1154,10 +1461,13 @@
                   "evaluationSubjectInputs": {
                     "type": "array",
                     "items": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "minItems": 1,
                     "maxItems": 50
+                  },
+                  "replacesCommand": {
+                    "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                   },
                   "kind": {
                     "type": "string",
@@ -1166,80 +1476,133 @@
                   "steps": {
                     "type": "array",
                     "items": {
-                      "type": "object",
-                      "properties": {
-                        "id": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
-                        },
-                        "title": {
-                          "type": "string",
-                          "minLength": 1,
-                          "maxLength": 160
-                        },
-                        "instruction": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/goal"
-                        },
-                        "dependsOn": {
-                          "type": "array",
-                          "items": {
-                            "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
-                          },
-                          "maxItems": 32,
-                          "default": []
-                        },
-                        "type": {
-                          "type": "string",
-                          "enum": [
-                            "reason",
-                            "connector_operation",
-                            "playbook",
-                            "wait_until",
-                            "publish_page",
-                            "publish_list"
-                          ]
-                        },
-                        "operation": {
+                      "anyOf": [
+                        {
                           "type": "object",
                           "properties": {
-                            "requirementId": {
-                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                            "id": {
+                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                             },
-                            "operationId": {
-                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 160
                             },
-                            "values": {
-                              "type": "object",
-                              "additionalProperties": {
-                                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                            "instruction": {
+                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/goal"
+                            },
+                            "module": {
+                              "type": "string",
+                              "pattern": "^(?:agent|steps)\\/[a-zA-Z0-9][a-zA-Z0-9_-]*\\/step\\.json$"
+                            },
+                            "dependsOn": {
+                              "type": "array",
+                              "items": {
+                                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                               },
-                              "default": {}
+                              "maxItems": 32,
+                              "default": []
                             },
-                            "effect": {
+                            "type": {
                               "type": "string",
                               "enum": [
-                                "read",
-                                "write",
-                                "process"
+                                "reason",
+                                "review",
+                                "script",
+                                "connector_operation",
+                                "playbook",
+                                "wait_until",
+                                "publish_page",
+                                "publish_list",
+                                "command",
+                                "read_source",
+                                "generate_media"
                               ]
                             },
-                            "safety": {
-                              "type": "string",
-                              "enum": [
-                                "member_briefing",
-                                "consented_meeting"
-                              ]
-                            },
-                            "remoteId": {
-                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
-                            },
-                            "expectedRevision": {
-                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
-                            },
-                            "completion": {
+                            "stepExecution": {
                               "type": "object",
                               "properties": {
+                                "schemaVersion": {
+                                  "type": "number",
+                                  "const": 1
+                                },
+                                "input": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "object"
+                                    }
+                                  },
+                                  "required": [
+                                    "type"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                "output": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "object"
+                                    }
+                                  },
+                                  "required": [
+                                    "type"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                "beforeWork": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "scriptId": {
+                                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
+                                      },
+                                      "inputMappings": {
+                                        "type": "object",
+                                        "additionalProperties": {
+                                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                                        },
+                                        "default": {}
+                                      }
+                                    },
+                                    "required": [
+                                      "scriptId"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "maxItems": 10,
+                                  "default": []
+                                },
+                                "work": {
+                                  "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/steps/items/anyOf/0/properties/stepExecution/properties/beforeWork/items"
+                                },
+                                "afterWork": {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/steps/items/anyOf/0/properties/stepExecution/properties/beforeWork/items"
+                                  },
+                                  "maxItems": 10,
+                                  "default": []
+                                }
+                              },
+                              "required": [
+                                "schemaVersion",
+                                "input",
+                                "output"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "operation": {
+                              "type": "object",
+                              "properties": {
+                                "requirementId": {
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
+                                },
                                 "operationId": {
-                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                                 },
                                 "values": {
                                   "type": "object",
@@ -1248,119 +1611,323 @@
                                   },
                                   "default": {}
                                 },
-                                "statePath": {
+                                "effect": {
+                                  "type": "string",
+                                  "enum": [
+                                    "read",
+                                    "write",
+                                    "process"
+                                  ]
+                                },
+                                "safety": {
+                                  "type": "string",
+                                  "enum": [
+                                    "member_briefing",
+                                    "consented_meeting"
+                                  ]
+                                },
+                                "remoteId": {
                                   "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
                                 },
-                                "success": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "string"
+                                "expectedRevision": {
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                                },
+                                "completion": {
+                                  "type": "object",
+                                  "properties": {
+                                    "operationId": {
+                                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
+                                    },
+                                    "values": {
+                                      "type": "object",
+                                      "additionalProperties": {
+                                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                                      },
+                                      "default": {}
+                                    },
+                                    "statePath": {
+                                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                                    },
+                                    "success": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "minItems": 1
+                                    },
+                                    "failure": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "default": []
+                                    },
+                                    "intervalSeconds": {
+                                      "type": "integer",
+                                      "minimum": 15,
+                                      "maximum": 3600,
+                                      "default": 60
+                                    },
+                                    "deadlineSeconds": {
+                                      "type": "integer",
+                                      "minimum": 30,
+                                      "maximum": 604800
+                                    }
                                   },
-                                  "minItems": 1
-                                },
-                                "failure": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "string"
-                                  },
-                                  "default": []
-                                },
-                                "intervalSeconds": {
-                                  "type": "integer",
-                                  "minimum": 15,
-                                  "maximum": 3600,
-                                  "default": 60
-                                },
-                                "deadlineSeconds": {
-                                  "type": "integer",
-                                  "minimum": 30,
-                                  "maximum": 604800
+                                  "required": [
+                                    "operationId",
+                                    "statePath",
+                                    "success",
+                                    "deadlineSeconds"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
                               "required": [
+                                "requirementId",
                                 "operationId",
-                                "statePath",
-                                "success",
-                                "deadlineSeconds"
+                                "effect"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "playbookKey": {
+                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
+                            },
+                            "skillPath": {
+                              "type": "string",
+                              "maxLength": 71,
+                              "pattern": "^skills\\/[a-z0-9]+(?:-[a-z0-9]+)*$"
+                            },
+                            "command": {
+                              "type": "object",
+                              "properties": {
+                                "trigger": {
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
+                                }
+                              },
+                              "required": [
+                                "trigger"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "source": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                                },
+                                "maxImages": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 13,
+                                  "default": 6
+                                },
+                                "profile": {
+                                  "type": "string",
+                                  "const": "brand_evidence"
+                                }
+                              },
+                              "required": [
+                                "url"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "sourceImages": {
+                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                            },
+                            "review": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "type": "string",
+                                      "const": "source_permission"
+                                    },
+                                    "candidates": {
+                                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                                    },
+                                    "maxSelections": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 6
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "candidates",
+                                    "maxSelections"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "type": "string",
+                                      "enum": [
+                                        "input_confirmation",
+                                        "content_approval"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "kind"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            },
+                            "media": {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "image",
+                                    "video",
+                                    "audio"
+                                  ]
+                                },
+                                "prompt": {
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                                },
+                                "references": {
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                                },
+                                "count": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 4,
+                                  "default": 1
+                                },
+                                "aspectRatio": {
+                                  "type": "string",
+                                  "enum": [
+                                    "1:1",
+                                    "4:5",
+                                    "9:16",
+                                    "16:9"
+                                  ],
+                                  "default": "4:5"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "prompt"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "inputMappings": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                              },
+                              "default": {}
+                            },
+                            "outputFields": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                              },
+                              "default": {}
+                            },
+                            "waitUntil": {
+                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                            },
+                            "requiresApproval": {
+                              "type": "boolean",
+                              "default": false
+                            },
+                            "revisionTarget": {
+                              "anyOf": [
+                                {
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "$inputs"
+                                }
+                              ]
+                            },
+                            "publication": {
+                              "type": "object",
+                              "properties": {
+                                "target": {
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
+                                },
+                                "fields": {
+                                  "type": "object",
+                                  "additionalProperties": {
+                                    "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                                  }
+                                },
+                                "recordId": {
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                                },
+                                "expectedUpdatedAt": {
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                                }
+                              },
+                              "required": [
+                                "target",
+                                "fields"
                               ],
                               "additionalProperties": false
                             }
                           },
                           "required": [
-                            "requirementId",
-                            "operationId",
-                            "effect"
+                            "id",
+                            "title",
+                            "instruction",
+                            "type"
                           ],
                           "additionalProperties": false
                         },
-                        "playbookKey": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
-                        },
-                        "inputMappings": {
-                          "type": "object",
-                          "additionalProperties": {
-                            "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
-                          },
-                          "default": {}
-                        },
-                        "outputFields": {
-                          "type": "object",
-                          "additionalProperties": {
-                            "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
-                          },
-                          "default": {}
-                        },
-                        "waitUntil": {
-                          "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
-                        },
-                        "requiresApproval": {
-                          "type": "boolean",
-                          "default": false
-                        },
-                        "revisionTarget": {
-                          "anyOf": [
-                            {
-                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
-                            },
-                            {
-                              "type": "string",
-                              "const": "$inputs"
-                            }
-                          ]
-                        },
-                        "publication": {
+                        {
                           "type": "object",
                           "properties": {
-                            "target": {
-                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                            "id": {
+                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                             },
-                            "fields": {
+                            "module": {
+                              "type": "string",
+                              "pattern": "^(?:agent|steps)\\/[a-zA-Z0-9][a-zA-Z0-9_-]*\\/step\\.json$"
+                            },
+                            "dependsOn": {
+                              "type": "array",
+                              "items": {
+                                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
+                              },
+                              "maxItems": 32,
+                              "default": []
+                            },
+                            "inputMappings": {
                               "type": "object",
                               "additionalProperties": {
                                 "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
-                              }
+                              },
+                              "default": {}
                             },
-                            "recordId": {
-                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
-                            },
-                            "expectedUpdatedAt": {
-                              "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/automationPolicies/items/properties/meetingCycle/properties/signalRules/items/properties/field"
+                            "revisionTarget": {
+                              "anyOf": [
+                                {
+                                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "$inputs"
+                                }
+                              ]
                             }
                           },
                           "required": [
-                            "target",
-                            "fields"
+                            "id",
+                            "module"
                           ],
                           "additionalProperties": false
                         }
-                      },
-                      "required": [
-                        "id",
-                        "title",
-                        "instruction",
-                        "type"
-                      ],
-                      "additionalProperties": false
+                      ]
                     },
                     "minItems": 1,
                     "maxItems": 32
@@ -1385,6 +1952,9 @@
               {
                 "type": "object",
                 "properties": {
+                  "runEvaluation": {
+                    "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runEvaluation"
+                  },
                   "teamId": {
                     "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/teamId"
                   },
@@ -1395,13 +1965,16 @@
                     "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runtime"
                   },
                   "key": {
-                    "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                    "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                   },
                   "name": {
                     "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/name"
                   },
                   "revision": {
                     "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/revision"
+                  },
+                  "skillMode": {
+                    "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/skillMode"
                   },
                   "inputs": {
                     "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/inputs"
@@ -1424,6 +1997,9 @@
                   "evaluationSubjectInputs": {
                     "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/evaluationSubjectInputs"
                   },
+                  "replacesCommand": {
+                    "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/replacesCommand"
+                  },
                   "kind": {
                     "type": "string",
                     "const": "goal"
@@ -1437,7 +2013,7 @@
                   "allowedSkills": {
                     "type": "array",
                     "items": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "maxItems": 30,
                     "default": []
@@ -1488,7 +2064,7 @@
                   "allowedPlaybooks": {
                     "type": "array",
                     "items": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "maxItems": 30,
                     "default": []
@@ -1497,14 +2073,14 @@
                     "type": "object",
                     "properties": {
                       "key": {
-                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                       },
                       "revision": {
                         "type": "integer",
                         "exclusiveMinimum": 0
                       },
                       "sourceRunId": {
-                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                        "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                       }
                     },
                     "required": [
@@ -1536,13 +2112,13 @@
             "type": "object",
             "properties": {
               "teamId": {
-                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
               },
               "botId": {
-                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
               },
               "commandId": {
-                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
               },
               "detached": {
                 "type": "boolean",
@@ -1556,11 +2132,11 @@
                 "type": "object",
                 "additionalProperties": {
                   "type": "string",
-                  "maxLength": 65536
-                },
-                "propertyNames": {
-                  "pattern": "^(SKILL\\.md|references\\/[A-Za-z0-9_-]+\\.md|(?:assets|fixtures)\\/[A-Za-z0-9_.-]+\\.json)$"
+                  "maxLength": 1398123
                 }
+              },
+              "runEvaluation": {
+                "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runEvaluation"
               }
             },
             "required": [
@@ -1595,20 +2171,23 @@
               "files": {
                 "$ref": "#/definitions/StudioTeams/properties/graphPlaybooks/items/properties/files"
               },
+              "runEvaluation": {
+                "$ref": "#/definitions/StudioTeams/properties/playbooks/items/anyOf/0/properties/runEvaluation"
+              },
               "packageContract": {
                 "type": "object",
                 "properties": {
                   "inputs": {
                     "type": "array",
                     "items": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "maxItems": 50
                   },
                   "outputs": {
                     "type": "array",
                     "items": {
-                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/id"
+                      "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },
                     "maxItems": 100
                   }
@@ -2036,15 +2615,7 @@
                 "pattern": "^[a-f0-9]{64}$"
               },
               "files": {
-                "type": "object",
-                "additionalProperties": {
-                  "type": "string",
-                  "maxLength": 65536
-                },
-                "propertyNames": {
-                  "maxLength": 200,
-                  "pattern": "^(?:SKILL\\.md|AGENTS\\.md|CLAUDE\\.md|LICENSE(?:\\.md|\\.txt)?|(?:references|assets|scripts|evals|gabriel|examples|fixtures)\\/(?:[A-Za-z0-9_][A-Za-z0-9_.-]{0,79}\\/){0,3}[A-Za-z0-9_][A-Za-z0-9_.-]{0,79})$"
-                }
+                "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/skill/properties/files"
               }
             },
             "required": [
@@ -2055,6 +2626,487 @@
             "additionalProperties": false
           },
           "maxItems": 128
+        },
+        "skillLibrary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$"
+              },
+              "revision": {
+                "type": "integer",
+                "exclusiveMinimum": 0
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "owner": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "workspace"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "team"
+                      },
+                      "teamId": {
+                        "$ref": "#/definitions/StudioTeams/properties/skillLibrary/items/properties/id"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "teamId"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "inherited": {
+                "type": "boolean"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "accepted",
+                  "draft"
+                ],
+                "default": "accepted"
+              },
+              "feedback": {
+                "type": "string",
+                "maxLength": 8000
+              },
+              "license": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "github",
+                      "local",
+                      "persona"
+                    ]
+                  },
+                  "repository": {
+                    "type": "string",
+                    "maxLength": 250
+                  },
+                  "commit": {
+                    "type": "string",
+                    "maxLength": 128
+                  },
+                  "path": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "listing": {
+                    "type": "string",
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              "files": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "assessment": {
+                "type": "object",
+                "properties": {
+                  "digest": {
+                    "$ref": "#/definitions/StudioTeams/properties/skillLibrary/items/properties/digest"
+                  },
+                  "assessorVersion": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "semanticStatus": {
+                    "type": "string",
+                    "enum": [
+                      "unassessed",
+                      "assessed",
+                      "authored"
+                    ]
+                  },
+                  "purposes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "guidance",
+                        "research",
+                        "creation",
+                        "tools",
+                        "review",
+                        "conversation"
+                      ]
+                    },
+                    "maxItems": 6
+                  },
+                  "recommendations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "supporting",
+                        "playbook-candidate",
+                        "native-playbook"
+                      ]
+                    },
+                    "maxItems": 3
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "reason": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 500
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "reason"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 24
+                  },
+                  "facts": {
+                    "type": "object",
+                    "properties": {
+                      "scripts": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "maxItems": 256
+                      },
+                      "hooks": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "maxItems": 256
+                      },
+                      "evals": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "maxItems": 256
+                      },
+                      "requirements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        },
+                        "maxItems": 50
+                      },
+                      "nativePlaybook": {
+                        "type": "boolean"
+                      },
+                      "nativeProblems": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "maxItems": 16
+                      }
+                    },
+                    "required": [
+                      "scripts",
+                      "hooks",
+                      "evals",
+                      "requirements",
+                      "nativePlaybook",
+                      "nativeProblems"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "digest",
+                  "assessorVersion",
+                  "semanticStatus",
+                  "purposes",
+                  "recommendations",
+                  "confidence",
+                  "evidence",
+                  "facts"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "revision",
+              "digest",
+              "name",
+              "description",
+              "owner",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 512
+        },
+        "skillBindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/definitions/StudioTeams/properties/skillLibrary/items/properties/id"
+              },
+              "skillId": {
+                "$ref": "#/definitions/StudioTeams/properties/skillLibrary/items/properties/id"
+              },
+              "revision": {
+                "type": "integer",
+                "exclusiveMinimum": 0
+              },
+              "digest": {
+                "$ref": "#/definitions/StudioTeams/properties/skillLibrary/items/properties/digest"
+              },
+              "target": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "coordinator"
+                      },
+                      "teamId": {
+                        "$ref": "#/definitions/StudioTeams/properties/skillLibrary/items/properties/id"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "teamId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "playbook"
+                      },
+                      "playbookId": {
+                        "$ref": "#/definitions/StudioTeams/properties/skillLibrary/items/properties/id"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "playbookId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "step"
+                      },
+                      "playbookId": {
+                        "$ref": "#/definitions/StudioTeams/properties/skillLibrary/items/properties/id"
+                      },
+                      "stepId": {
+                        "$ref": "#/definitions/StudioTeams/properties/skillLibrary/items/properties/id"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "playbookId",
+                      "stepId"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "skillId",
+              "revision",
+              "digest",
+              "target"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 1024
+        },
+        "skillAssessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/StudioTeams/properties/skillLibrary/items/properties/assessment"
+          },
+          "maxItems": 512
+        },
+        "personaTeams": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "schemaVersion": {
+                  "type": "number",
+                  "const": 1
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "skill": {
+                  "type": "string",
+                  "maxLength": 71,
+                  "pattern": "^skills\\/[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "teams": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "alias": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^[a-z0-9][a-z0-9-]*$"
+                      },
+                      "team": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "package": {
+                        "$ref": "#/definitions/StudioTeams/properties/packageInstallations/items/properties/pin"
+                      },
+                      "suitability": {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      "examples": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "maxItems": 8
+                      },
+                      "submodule": {
+                        "type": "string",
+                        "maxLength": 71,
+                        "pattern": "^skills\\/[a-z0-9]+(?:-[a-z0-9]+)*$"
+                      }
+                    },
+                    "required": [
+                      "alias",
+                      "title"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 64
+                }
+              },
+              "required": [
+                "schemaVersion",
+                "name",
+                "skill",
+                "teams"
+              ],
+              "additionalProperties": false
+            },
+            "skill": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "maxLength": 71,
+                  "pattern": "^skills\\/[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "files": {
+                  "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/skill/properties/files"
+                }
+              },
+              "required": [
+                "path",
+                "files"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "revision",
+            "source",
+            "skill"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [

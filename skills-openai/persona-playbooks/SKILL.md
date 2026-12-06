@@ -5,6 +5,8 @@ description: Draft Persona playbooks connecting pinned Data Feed acquisition, on
 
 # Persona playbooks
 
+For a requested local modular native draft, follow the Gabriel modular-steps contract and the persona-team-manager pack’s references/modular-steps.md. Keep root composition separate from step-owned input, processing, hooks, output and local evals. Preserve existing operator and journey profiles; drafting does not authorize runtime execution or publication.
+
 Work in the user-selected local model repository. Author definitions and synthetic
 examples for review; preserve existing IDs and unknown fields. Do not request or
 store credentials, import participant rows, call remote APIs, enable runtime

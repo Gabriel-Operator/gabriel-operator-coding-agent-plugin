@@ -52,7 +52,30 @@ When using the bundled helper, set `GABRIEL_TEAM_MCP_URL` and `GABRIEL_API_TOKEN
 
 ## Execution and verification
 
+Every structured native playbook keeps each step in its own folder (`agent/<id>/`, inside one `agent/` folder with `agent-info.json` and `agent-workflow.json`); one where a person approves a step must. Read [modular steps](references/modular-steps.md) and its bundled step, hook and eval schemas before authoring one, and convert an inline playbook with `node scripts/team-manager.cjs modularize <persona-root> --apply`, which never changes how it runs and re-pins the placed bots (`team-manager.cjs repin <persona-root> --apply` does that alone after any other edit to a playbook definition). Replace a persona's slash commands with Studio playbooks with `team-manager.cjs port-commands <persona-root> [--apply]`: a command made only of agent work is rebuilt step by step with a review step at each decision, one that acts through tools, pipelines, media or a sandbox runs as one step of its playbook, and guided journeys, graphs, Canvas-screen flows and commands whose input is a photo or file are left alone (see modular steps). The root composes modules; each step owns input, processing/WORK.md and scripts, hooks, output and local fixtures. Preserve owned source when saving. Keep whole-task/provider hooks, recorded human approval and root behavioral evals distinct from step checks. Other execution profiles retain their own contracts.
+
+
+Treat the Skill Editor’s JSON and Visual tabs as two views of one draft. The
+registered workflow reference points to the accepted definition. Inspect it
+with `app_studio_playbook_workflow` and preview a registered change with
+`app_studio_register_playbook` using the current playbook version, workspace
+revision, Git head and `validateOnly: true`. Commit the reviewed definition via
+the same tool when authorized. In Studio, apply and save the Skill Editor
+revision to save changes to owned skill files and the workflow together.
+Use the portable entry or the journey source files for their respective
+profiles and the marketplace review flow for installed packages.
+
+The workflow contract defines typed inputs, step dependencies, review gates,
+and the source of the returned `result`. The skill supplies instructions.
+Runtime settings select the harness, framework and model using the current
+member’s bindings. Governance resolves who can review. Leave credentials and
+private bindings in their existing settings. Inspect How it works or
+Simulation after saving, and use Run history for live evaluation evidence
+and reused feedback. Authored `evals/evals.json` cases describe expected behavior.
+
 Studio uses the Work board to coordinate team goals. Choose a playbook’s execution framework and model from its verified options. Gabriel Harness shows Default for its built-in framework. Follow the [runtime and runs guide](references/runtime-and-runs.md) for scoped MCP calls and approvals.
+
+Installed apps can start an owner-approved Work goal or an ordered chain of team playbooks. Register and place the exact playbooks on the app’s team before publishing the app revision, then set its Assistant allowance and any member Work run grants in Studio. Keep stage or result data out of team credentials. Use the [app goal contract](../connector-app-builder/references/contract.md#app-goals) for declaration, retry and status contracts. The Work item carries the app run ID and individual Studio run IDs for inspection.
 
 Declare every required MCP capability in the registered playbook's `requirements`. Include the requirements of reusable child playbooks. Canvas integration badges and task cards derive from those definitions; do not attach guessed providers to unrelated List-only playbooks. `GET /spaces/:teamId/connector-readiness` returns the current member's setup status with safe metadata. Admission rechecks it server-side for the selected bots. A ready account alone is insufficient: map the permitted operation, selected resources and result projection. Recurring setup/revocation still uses durable targeted conversation waits. A connector badge names provider capability; an App remains an interface over team data.
 
@@ -79,3 +102,12 @@ Report schema checks, fixture acceptance, transport verification and live provid
 ## Team resources and model import
 
 `resources`, `save_resource` and `resource_data` inspect, preview/save and read Git-managed team Lists, pipelines and app views. Resource definitions are versioned under the optional `resources` array in `assets/studio-teams.json`. Use expectedVersion, workspace revision and head. Inherited resources cannot be overwritten; archive team-owned definitions to retain their data. `import_team_model` previews a single-team model into a new empty team, adapting team IDs and exact playbook pins while preserving its existing budget. Registration starts no work. The owner separately reviews `publishers` / `configure_publisher` and connection grants in Gabriel.
+
+
+## App email templates
+
+Create an Email template app from the Studio starter gallery on the appropriate team. Keep its structured source and branding in the app, save, preview, and have the workspace owner publish the reviewed revision. The owner associates it with an installed app’s declared email slot; Coaches may use the app’s existing invitation action but cannot change its template or association. Unpublished/foreign-workspace templates cannot send. Follow the [Email template app contract](../connector-app-builder/references/contract.md#email-template-apps). A template is presentation, not permission to send arbitrary messages or change course access.
+
+## Reusable skills and runnable playbooks
+
+Follow [the shared Skills library contract](references/skills-library.md). Import packages into the library, then attach exact revisions to a coordinator, playbook or step. Create a runnable playbook explicitly. Purpose tags overlap; classification does not grant capabilities or approvals. New structured native playbooks use complete modular Steps; existing execution profiles retain their own contracts. Use the same authenticated preview/commit operations across Studio, Coach, API and MCP.
