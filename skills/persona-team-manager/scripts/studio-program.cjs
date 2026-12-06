@@ -8935,7 +8935,8 @@ function portCommand(key5, command) {
       outputFields: {},
       requiresApproval: false
     };
-    return { mode, reason, playbook: studioPlaybookSchema.parse({ ...base, outputFields: ["result"], steps: [step] }) };
+    const request = inputs.some((field) => field.key === "request") ? [] : [{ key: "request", label: "Anything the command should know: an approved brief or instructions", required: false }];
+    return { mode, reason, playbook: studioPlaybookSchema.parse({ ...base, inputs: [...inputs, ...request], outputFields: ["result"], steps: [step] }) };
   }
   const stages = (command.stages || []).filter((stage) => stage.kind !== "terminal");
   const taken = /* @__PURE__ */ new Set();

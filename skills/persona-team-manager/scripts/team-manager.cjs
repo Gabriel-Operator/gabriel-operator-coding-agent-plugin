@@ -30,7 +30,7 @@ async function main() {
   if (command === 'fingerprint') { const value = normalizeStudioPlaybook(read(file)); const stable = v => Array.isArray(v) ? '[' + v.map(stable).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}' : JSON.stringify(v) ?? 'null'; console.log(require('node:crypto').createHash('sha256').update(stable(value)).digest('hex')); return; }
   if (command === 'modularize') { modularize(path.resolve(file || '.'), process.argv.includes('--apply')); return; }
   if (command === 'repin') { repin(path.resolve(file || '.'), process.argv.includes('--apply')); return; }
-  if (command === 'port-commands') { const only = process.argv.indexOf('--only'); portCommands(path.resolve(file || '.'), process.argv.includes('--apply'), only < 0 ? undefined : new Set((process.argv[only + 1] || '').split(',').filter(Boolean))); return; }
+  if (command === 'port-commands') { const only = process.argv.indexOf('--only'); portCommands(path.resolve(file || '.'), process.argv.includes('--apply'), only < 0 ? undefined : new Set((process.argv[only + 1] || '').split(',').filter(Boolean)), process.argv.includes('--refresh-wrapped')); return; }
   if (command === 'validate') { const value = read(file); studioAssetSchema.parse(value.asset || value); console.log('Definition valid offline. Live scope and source pins still require preview.'); return; }
   if (command === 'export') { result = await call('export_definitions', {}); output = file || 'studio-snapshot.json'; }
   else if (command === 'preview' || command === 'commit') { const proposal = read(file); studioAssetSchema.parse(proposal.asset); result = await call('commit_definitions', { ...(proposal.teamId ? { teamId: proposal.teamId } : {}), asset: proposal.asset, expectedRevision: proposal.expectedRevision, expectedHead: proposal.expectedHead, validateOnly: command === 'preview' }); }
@@ -117,7 +117,7 @@ function modularize(root, apply) {
  * The command's skill folder stays filed under the command (Studio uses it for the playbook that replaces the
  * command) and gets its step folders. Without --apply it only reports the plan. --only takes a comma-separated list of command ids.
  */
-function portCommands(root, apply, only) {
+function portCommands(root, apply, only, refreshWrapped = false) {
   const { portCommand, studioAssetSchema } = require('./studio-program.cjs');
   const exists = file => fs.existsSync(path.join(root, file)), read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
   const assetFile = 'assets/studio-teams.json', asset = read(assetFile);
@@ -154,10 +154,12 @@ function portCommands(root, apply, only) {
     const row = { command: id, mode: 'kept', reason: '' };
     plan.push(row);
     const existing = asset.playbooks.find(book => book.replacesCommand === id);
-    if (existing) { row.reason = `already replaced by the playbook ${existing.key}`; continue; }
-    const key = folders[id];
+    // --refresh-wrapped rebuilds a playbook that only runs the command (one command step), so it takes what a wrapper takes now.
+    const wrapper = existing && existing.kind === 'structured' && existing.steps.length === 1 && existing.steps[0].type === 'command';
+    if (existing && !(refreshWrapped && wrapper)) { row.reason = `already replaced by the playbook ${existing.key}`; continue; }
+    const key = existing ? existing.key : folders[id];
     if (!key) { row.reason = 'it has no skill folder to hold step folders'; continue; }
-    if (asset.playbooks.some(book => book.key === key)) { row.reason = `a playbook named ${key} already exists`; continue; }
+    if (!existing && asset.playbooks.some(book => book.key === key)) { row.reason = `a playbook named ${key} already exists`; continue; }
     const loop = (loops[command.id] || {}).loop || {};
     const port = portCommand(key, {
       id, label: command.label || id, description: command.description, guidedJourney: Boolean(command.guidedJourney), graph: graphs.has(id), attachments: Boolean(command.attachmentInput),
@@ -168,13 +170,14 @@ function portCommands(root, apply, only) {
       taskKinds: taskKinds(command),
     });
     Object.assign(row, { mode: port.mode, reason: port.reason, key });
+    if (existing && port.mode !== 'wrapped') { Object.assign(row, { mode: 'kept', reason: `${existing.key} is left as it is: the command is no longer one a wrapper runs` }); continue; }
     if (port.playbook) ported.push({ id, key, book: port.playbook });
   }
   const summary = plan.reduce((counts, row) => ({ ...counts, [row.mode]: (counts[row.mode] || 0) + 1 }), {});
   if (!apply || !ported.length) { console.log(JSON.stringify({ summary, plan, apply: ported.length ? 'Run again with --apply to write them.' : undefined }, null, 2)); return; }
   // The folder stays filed under the command it started as: Studio runs, edits and downloads that one folder for the
   // playbook that replaces it, and cards placed from the plain command keep finding it.
-  for (const { book } of ported) asset.playbooks.push(book);
+  for (const { book } of ported) asset.playbooks = [...asset.playbooks.filter(row => row.key !== book.key), book];
   studioAssetSchema.parse(asset);
   fs.writeFileSync(path.join(root, assetFile), JSON.stringify(asset, null, 2) + '\n');
   console.log(JSON.stringify({ summary, plan }, null, 2));
