@@ -458,6 +458,10 @@
                       "type": "string",
                       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+\\[\\]-]{0,119}$"
                     },
+                    "desktopRunnerMediaModel": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
                     "id": {
                       "$ref": "#/definitions/StudioTeams/properties/teams/items/properties/organizationUnitId"
                     },

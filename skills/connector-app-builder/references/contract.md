@@ -69,6 +69,14 @@ For REST, connect with `{protocol:"rest",label,endpoint,operations:[{name:"list_
 
 With a team setup key, use `app_studio_app_data` and `app_studio_configure_app` for that team’s installations. Configuration requires `expectedRevision`; it accepts connection selections, an adopted `appRevision`, prepared `bindings`, and ready/paused/removed state. The key cannot set `syncEnabled:true`, prepare or activate automatic execution rules, or remove an account-level package used in another team.
 
+### One Studio app runtime
+
+Studio apps use the same sandboxed HTML/JavaScript bundle runtime, source editor and Customize settings. Apps that previously used an OpenUI repository convert when an editor opens them. Conversion preserves their contract, fixtures and views in `portable-view.json`, with the original record retaining List/playbook bindings, state and revision history. The app itself is an ordinary bundle: `app-config.json`, `mcp-app.html`, `app.js`, and the shared runtime. `GabrielApp.StudioAppView` is an optional compatibility view, not a limit on React composition or UI state. Replace or compose it in `app.js` for custom forms, dialogs, navigation or interactive screens. Never introduce a mutation merely to open a form. For a compatibility view, `MutationForm` also accepts optional `presentation: "dialog"` and `triggerLabel` arguments after its description.
+
+Migrated bundles can call `gabriel_app_data_definition` and `gabriel_app_data_query` without arguments, or `gabriel_app_data_mutate` with `{mutationId,input,selectedRecord?,expectedRevision?,idempotencyKey?}`. These use only the installation's server-owned data link and its current saved package. The caller cannot select a different backing app, bypass team access or borrow the creator's private accounts. The server still validates sources, mutations, field limits and approvals. Apps permissions govern private app interfaces; ordinary connector configuration retains Connectors permissions.
+
+The app header consistently offers Change app, Advanced Skill Editor and Customize. Change app has a transparent resting background. The Apps library supports team folders, nested folders, drag-and-drop, a keyboard-accessible Move to folder command, and search across folders. Removing a folder moves its contents to its parent and keeps every app. App icon opens the same emoji picker used for a team icon. Emoji selections are team presentation metadata; they do not replace the portable SVG geometry in `manifest.icon`.
+
 ### App appearance and launch
 
 Set `manifest.icon` to your own SVG geometry: `{ "paths": ["M4 4h16v16H4z"], "viewBox": "0 0 24 24", "style": "outline" }`. Paths contain SVG path commands only (up to 16 paths); optional `color` is a hex color. Use `solid` for filled artwork. Markup, scripts, remote image URLs and emoji are not icon fields. The same icon appears on the app tile and title.

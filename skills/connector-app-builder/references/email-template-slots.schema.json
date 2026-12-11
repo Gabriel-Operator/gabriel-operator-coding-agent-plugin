@@ -24,7 +24,11 @@
               },
               "purpose": {
                 "type": "string",
-                "const": "course-invitation"
+                "enum": [
+                  "course-invitation",
+                  "platform-invitation",
+                  "platform-notification"
+                ]
               },
               "defaultAppSlug": {
                 "type": "string",

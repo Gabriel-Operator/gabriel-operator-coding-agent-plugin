@@ -8132,6 +8132,8 @@ var studioBotSchema = external_exports.object({
   desktopRunner: external_exports.enum(STUDIO_AGENT_PROVIDERS).optional(),
   /** The model of that local CLI; unset runs on the CLI's own default. */
   desktopRunnerModel: external_exports.string().regex(STUDIO_AGENT_MODEL_ID).optional(),
+  /** The media model of its media steps on that local CLI (kept with this team). */
+  desktopRunnerMediaModel: external_exports.string().max(200).optional(),
   id: key4,
   playbookId: key4,
   sourceFingerprint: external_exports.string().max(128),
@@ -8529,7 +8531,7 @@ description: ${JSON.stringify(skillDescription(book))}
     return { playbook: resolved2, path, files: {
       ...original,
       "evals/evals.json": original["evals/evals.json"] ?? starterEvals(name, book),
-      "playbook.json": pretty({ schemaVersion: 2, definition: stepModuleSource(resolved2), skill: "." }),
+      "playbook.json": playbookEntry(resolved2, original["playbook.json"]),
       ...agentFiles(book, original, info)
     } };
   }
