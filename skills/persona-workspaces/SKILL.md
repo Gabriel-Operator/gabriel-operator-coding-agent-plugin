@@ -7,6 +7,8 @@ description: Create and maintain isolated, shared workspaces within an existing 
 
 Use this contract when building or updating persona apps, workspace switching, invitation flows, or subscriber-facing coding-agent tools. This is a runtime instance of one existing persona, not a new public persona, business company, evaluation environment, or AI-resource runner workspace.
 
+For update failures, follow [template update recovery](references/template-update-recovery.md). Validate the complete pinned portable bundle before a legacy author update accepts Git; a valid Chat App layout alone is insufficient. Preserve referenced commands and profile pipelines when repairing incomplete registries, sync the maintained clone validator and its helpers, and regenerate the lock through the maintained publisher. Invalid templates must stop before publication or workspace writes and return actionable definition paths without raw invalid values.
+
 ## Identity and onboarding
 
 Use `personaWorkspaceId`; never overload `workspaceId`, `companyId`, page ID or a harness workspace ID. The persona page/slug remains unchanged. Every workspace has its own resource bindings and data scope. Its owner and members share operational records, playbook runs, Signals, Data Feed, Media, ROI and audits. Profiles, Coach conversations, personal memory and credentials remain private to the acting user.
@@ -197,6 +199,10 @@ For platform-source changes, run `node scripts/test-lane-persona-workspaces.cjs 
 To exercise real delivery, signup and generation, explicitly authorize disposable recipients and provider calls, then run the same harness with `--live-providers` and a private `LANE_LIVE_PROVIDER_STATE` directory containing `inboxes.json` and `provider-seed.json`. The opt-in runner uses normal OTP/profile/invitation controllers, actual delivered inbox codes, and the published generation prompt. It validates complete generated branches/bindings, scoped token-usage evidence, invitation acceptance without extra branches, Member restrictions and revocation. Keep source account preferences unchanged and report the actual model/fallback used. Preserve a separate test JWT/session/database; provider credentials encrypted with the source JWT must be hydrated privately for this isolated test, never copy the source signing key. Report fixture-only billing eligibility separately from actual checkout. Restrict unrelated outbound integrations; keep inbox credentials, OTPs, invitation tokens and private logs outside artifacts, and delete the disposable inboxes after recording sanitized evidence.
 
 Frontend imports of environment-neutral server contracts must be included in the frontend build stage of both `Dockerfile.dev.combined` and `Dockerfile.combined`. In particular, `app/shared/types/persona-workspaces.ts` re-exports `server/src/shared/persona-workspaces.ts`; copying only `app/` is insufficient. Verify the actual Docker frontend target when its input list changes, since a successful local Vite build can hide missing `COPY` inputs. Keep runtime secrets and backend-only modules outside the browser bundle.
+
+For an uncommitted local source repair, append `--working-tree` to the disposable fixture command. It reads the prepared root definitions while continuing to snapshot child repositories at immutable declared commits; it does not commit or push source changes. This option is restricted to fixture mode and cannot be combined with `--live-providers`.
+
+Fixture mode enables subscriber creation in its disposable policy copy to exercise provisioning. Verify the real published `allowPersonalWorkspaces` separately; a passing fixture does not establish that the persona offers self-service creation. Permission tests choose the invitation role explicitly rather than assuming the current form default.
 
 ## Reusable skills and runnable playbooks
 
