@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.APPROVAL_CHANNEL_LABELS = exports.APPROVAL_MESSAGING_CHANNELS = exports.MANUAL_APPROVAL_DELIVERY = void 0;
+exports.APPROVAL_CHANNEL_LABELS = exports.APPROVAL_MESSAGING_CHANNELS = exports.STUDIO_APPROVAL_AUDIENCES = exports.MANUAL_APPROVAL_DELIVERY = void 0;
 exports.resolveApprovalDelivery = resolveApprovalDelivery;
 exports.validateApprovalDelivery = validateApprovalDelivery;
 exports.isApprovalAutomationSettings = isApprovalAutomationSettings;
@@ -61,6 +61,7 @@ function validateApprovalDelivery(value) {
     }
     return JSON.parse(JSON.stringify(p));
 }
+exports.STUDIO_APPROVAL_AUDIENCES = ['you', 'agents', 'others'];
 exports.APPROVAL_MESSAGING_CHANNELS = ['whatsapp', 'telegram', 'slack', 'discord'];
 exports.APPROVAL_CHANNEL_LABELS = { whatsapp: 'WhatsApp', telegram: 'Telegram', slack: 'Slack', discord: 'Discord', email: 'Email', phone: 'Phone' };
 /** The same limits the automation settings editor enforces. */
